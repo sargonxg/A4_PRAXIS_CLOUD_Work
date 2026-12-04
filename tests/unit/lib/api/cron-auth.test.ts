@@ -80,4 +80,18 @@ describe('cron auth', () => {
     await expect(res?.json()).resolves.toMatchObject({ error: 'unauthorized' });
     await expect(wrongSecretRes?.json()).resolves.toMatchObject({ error: 'unauthorized' });
   });
+
+  it('rejects different-length secrets without throwing', () => {
+    process.env.CRON_SECRET = 'cron-test-secret';
+    const shortSecret = new Request('http://localhost/api/cron/test', {
+      headers: { 'x-cron-secret': 'short' },
+    });
+    const longSecret = new Request('http://localhost/api/cron/test', {
+      headers: { 'x-cron-secret': 'cron-test-secret-extra' },
+    });
+
+    expect(isCronAuthorized(shortSecret)).toBe(false);
+    expect(isCronAuthorized(longSecret)).toBe(false);
+    expect(requireCronSecret(shortSecret)?.status).toBe(401);
+  });
 });

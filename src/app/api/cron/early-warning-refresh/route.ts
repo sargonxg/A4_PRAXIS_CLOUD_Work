@@ -26,7 +26,7 @@ export async function GET(req: Request) {
       .get();
 
     let marked = 0;
-    const batches: Promise<FirebaseFirestore.WriteResult>[] = [];
+    const batches: Promise<unknown>[] = [];
     for (const doc of snap.docs) {
       batches.push(
         doc.ref.update({
