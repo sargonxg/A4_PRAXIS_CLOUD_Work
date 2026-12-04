@@ -208,7 +208,7 @@
     "react-map-gl": "8.1.1",
     "react-markdown": "^10.1.0",
     "remark-gfm": "^4.0.1",
-    "resend": "^6.12.3",
+    "resend": "^6.41.0",
     "tailwind-merge": "^3.5.0",
     "undici": "6.29.1",
     "vis-data": "8.0.3",
