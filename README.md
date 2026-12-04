@@ -1,11 +1,44 @@
 # PRAXIS by TACITUS
 
+**PRAXIS** is a ContextCapsule-native policy workspace: analysts ask questions,
+attach sources and saved context, and produce reviewable briefs inside a
+governed cockpit. It is built for foreign-policy, mediation, sanctions,
+humanitarian, and legal workflows where provenance matters.
+
+**Who it is for:** policy practitioners, research desks, mediation teams, and
+engineering auditors reviewing the TACITUS / PRAXIS codebase.
+
+## Quickstart (local, no GCP required)
+
+```bash
+npm install
+npm run typecheck
+npm run audit:repo-shape
+```
+
+Verified command receipts live in [`docs/TOUR.md`](docs/TOUR.md). For a fuller
+local gate see [`CONTRIBUTING.md`](CONTRIBUTING.md) and [`TESTING.md`](TESTING.md).
+
+## Status boundaries (honest)
+
+| Live today | Not claimed here |
+|---|---|
+| Public site + signed-in Home / Capsules cockpit | Paid checkout / Practitioner billing (configured, disabled) |
+| ContextCapsule model, tool registry, deploy pipeline | Full production readiness without human memo review |
+| Historical live receipts dated in `STATUS.md` | Hosted AI generation / paid upgrades as always-on services |
+
+Hosted AI generation and paid upgrades remain paused for portfolio / audit
+passes; this repo is the working source of truth, not a claim that every
+registered tool route is complete. Generated writing still requires human
+review.
+
+Live app (when deployed): `https://praxis.tacitus.me` · authenticated shell
+`/app/*` · Cloud Run service `praxis-frontend`.
+
 <!-- tacitus-practical-entry -->
 ## Purpose, code and a playable introduction
 
 Retain sources, review context capsules and inspect agent-produced policy drafts inside the existing PRAXIS cockpit.
-
-**Paused workspace / active source.** Hosted AI generation and paid upgrades remain paused according to the current README. Historical live receipts retain their dates; this portfolio pass does not resume services.
 
 [Setup, code walkthrough, research & verification](TACITUS_GUIDE.md) · [Play the original 8-bit teaching adventure](tacitus-demo/index.html) · [Demo credits](tacitus-demo/CREDITS.md)
 
@@ -14,76 +47,20 @@ Retain sources, review context capsules and inspect agent-produced policy drafts
 Research: [RAG](https://arxiv.org/abs/2005.11401), [long-context evidence use](https://arxiv.org/abs/2307.03172), [GraphRAG](https://arxiv.org/abs/2404.16130). [What TACITUS borrows, adds and still needs to measure](https://github.com/sargonxg/sargonxg/blob/main/docs/RESEARCH_AND_DESIGN.md).
 <!-- /tacitus-practical-entry -->
 
+Evidence and direction:
 
-PRAXIS helps policymakers and analysts ask questions, examine narratives and
-write reviewable briefs using their sources and saved ContextCapsules.
-Start in Home to ask or draft; use Capsules to create, inspect and review
-reusable context. Research, source receipts, memo editing and agent approvals
-stay inside the existing workbench.
+- [Current release record](docs/reviews/2026-09-30-praxis-live-release.md)
+- [80-item improvement analysis](docs/reviews/2026-09-30-praxis-improvement-analysis.md)
+- [Anti-slop review](docs/reviews/2026-09-30-praxis-antislop-review.md)
+- [`ARCHITECTURE.md`](ARCHITECTURE.md) · [`docs/README.md`](docs/README.md) ·
+  [`docs/product/README.md`](docs/product/README.md)
+- Funder pack: [`docs/product/PRAXIS_FUNDING_AND_PITCH_PACK.md`](docs/product/PRAXIS_FUNDING_AND_PITCH_PACK.md)
+- Active ledger: [`docs/build/PRAXIS_CONTEXT_CAPSULE_APP_BUILD_LEDGER_2026-05-15.md`](docs/build/PRAXIS_CONTEXT_CAPSULE_APP_BUILD_LEDGER_2026-05-15.md)
 
-The [current release record](docs/reviews/2026-09-30-praxis-live-release.md)
-tracks the served source, verified workflows and remaining limits. See the
-[80-item improvement analysis](docs/reviews/2026-09-30-praxis-improvement-analysis.md)
-and [anti-slop review](docs/reviews/2026-09-30-praxis-antislop-review.md).
-Generated writing still requires human review.
-
-Live app:
-
-- Public front door: `https://praxis.tacitus.me`
-- Authenticated workspace: `/app/*`
-- Current frontend service: `praxis-frontend` on GCP Cloud Run
-
-Business / funding snapshot:
-
-- Funder-facing pack: `docs/product/PRAXIS_FUNDING_AND_PITCH_PACK.md`
-- Product: ContextCapsule-native policy workspace by TACITUS.
-- Buyers: individual policy practitioners, mediation teams, research desks,
-  public-interest organizations, and institutions that need governed AI work.
-- Plans: Free starter workspace; Practitioner is configured at `$49/month`,
-  with checkout currently disabled. Team (`$199/month per seat`) and
-  Institution plans are proposals.
-- Funding focus: finish the sourceable policy-workflow loop, harden trusted
-  agent runs, expand institutional controls, and support responsible pilots.
-
-Current product direction:
-
-- Public Home is the front door; the signed-in product stays Home + Capsules.
-- Ask PRAXIS first, inside the shared cockpit/workbench rather than a
-  separate primary app page.
-- ContextCapsules, User Cores, Situation Cores, sources, time, graph, tools,
-  output, and memory as the main context model
-- Research, source intake, graph review, stakeholder mapping, scenario / ACH,
-  memo drafting, brief export, diagnostics, and red-team review as panels or
-  actions inside the current cockpit
-- Tools stay attachable to context and are surfaced by recommendation, not
-  by tool-marketplace sprawl
-- Legacy signed-in URLs may redirect or deep-link for compatibility, but new
-  product work lands in the shared cockpit/workbench.
-- Tasklet-style persistent agents are built on the existing GCP stack: Cloud
-  Run, Cloud SQL Postgres, Firestore, Cloud Tasks, Pub/Sub, Cloud Scheduler,
-  Vertex AI, Cloud Storage, Secret Manager, and Cloud Monitoring.
-
-This repository is the working source of truth for the frontend, the app API
-layer, the shared context model, the tool registry, and the deploy pipeline.
-If you are here to continue implementation, read `CLAUDE.md`, `AGENTS.md`,
-and `ARCHITECTURE.md` first.
-
-Current build control files:
-
-- `docs/README.md` - documentation map and hygiene policy.
-- `docs/product/README.md` - product documentation index.
-- `docs/product/PRAXIS_CANONICAL_APP_STRUCTURE.md` - canonical app/runtime
-  structure.
-- `docs/product/CONTEXT_CAPSULE_POLICY_RESEARCH_GUIDE.md` - policy capsule
-  anatomy, personas, paths, connectors, outputs, and combination rules.
-- `docs/audits/2026-05-30-red-flags-and-improvement-plan.md` - current red
-  flags, top 10 improvements, and docs cleanup decision.
-- `docs/product/PRAXIS_FUNDING_AND_PITCH_PACK.md` - funder-facing elevator
-  pitch, business model, funding needs, and textual pitch deck.
-- `docs/build/PRAXIS_CONTEXT_CAPSULE_APP_BUILD_LEDGER_2026-05-15.md` - active
-  implementation ledger and queue.
-- `docs/build/PRAXIS_TASKLET_RUNTIME_AGENT_PROMPTS.md` - paste-ready Codex and
-  Claude Code prompts for the next sessions.
+If you are continuing implementation, read `CLAUDE.md`, `AGENTS.md`, and
+`ARCHITECTURE.md` first. Support / security / contribution rules:
+[`SUPPORT.md`](SUPPORT.md), [`SECURITY.md`](SECURITY.md),
+[`CONTRIBUTING.md`](CONTRIBUTING.md).
 
 ---
 
@@ -193,16 +170,18 @@ historical references unless the active ledger explicitly assigns them.
 git clone https://github.com/sargonxg/A4_PRAXIS_CLOUD_Work.git
 cd A4_PRAXIS_CLOUD_Work
 npm install
+npm run typecheck
+npm run audit:repo-shape
 ```
 
-Useful commands:
+That three-command path is the audit-friendly default (see
+[`docs/TOUR.md`](docs/TOUR.md)). Useful follow-ons:
 
 ```bash
 npm run dev
-npm run typecheck
 npm run build
 npm run lint
-npm run audit:repo-shape
+npx vitest run
 npm run audit:gate
 npm run smoke:app-usability
 npm run smoke:core-flows
@@ -212,7 +191,8 @@ npm run test:auth-runtime
 
 Authenticated browser/runtime testing needs a disposable Firebase test account.
 See `docs/testing/AUTHENTICATED_RUNTIME_TEST_LANE.md` for the PowerShell setup
-and the local, product, agentic, and live cloud lanes.
+and the local, product, agentic, and live cloud lanes. Backend Python checks
+live under `backend/` (`pytest`) when you touch the FastAPI service.
 
 ---
 

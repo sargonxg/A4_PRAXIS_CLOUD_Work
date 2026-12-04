@@ -19,10 +19,12 @@ Before you touch anything, read these in order:
 git clone https://github.com/sargonxg/A4_PRAXIS_CLOUD_Work.git
 cd A4_PRAXIS_CLOUD_Work
 npm install
-npm run dev
+npm run typecheck
+npm run audit:repo-shape
 ```
 
-Backend + Neo4j + FalkorDB:
+Verified receipts for those commands are recorded in `docs/TOUR.md`. Optional
+UI server: `npm run dev`. Backend + Neo4j + FalkorDB for graph work:
 
 ```bash
 docker-compose up
@@ -37,6 +39,9 @@ npm run build
 npx vitest run
 cd backend && pytest -q
 ```
+
+See also `SECURITY.md` for auth/secrets changes and `SUPPORT.md` for how to
+report issues.
 
 ## Commit style
 
