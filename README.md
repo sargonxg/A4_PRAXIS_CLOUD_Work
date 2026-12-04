@@ -1,5 +1,8 @@
 # PRAXIS by TACITUS
 
+> **Security status:** this repository currently has open Dependabot advisories (~75; litellm/docling/websocket stack). Review Dependabot PRs before production reuse; do not treat a green local test suite as a cleared dependency posture.
+
+
 **PRAXIS** is a ContextCapsule-native policy workspace: analysts ask questions,
 attach sources and saved context, and produce reviewable briefs inside a
 governed cockpit. It is built for foreign-policy, mediation, sanctions,
