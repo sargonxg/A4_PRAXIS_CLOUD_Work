@@ -246,6 +246,7 @@ gcloud builds submit --config=cloudbuild.yaml
 
 ## Future extensions
 
-See `docs/CONTINUATION.md` Section "Spine roadmap" for ordered next moves
-(graph delta review UI, Cloud Tasks dispatcher, multi-session agent storage,
-email notifications via SendGrid).
+See `TODO.md` and `docs/build/PRAXIS_CONTEXT_CAPSULE_APP_BUILD_LEDGER_2026-05-15.md`
+for ordered next moves (graph delta review UI, Cloud Tasks dispatcher,
+multi-session agent storage, email notifications via SendGrid). The retired
+`docs/CONTINUATION.md` path is intentionally not linked.

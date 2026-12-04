@@ -17,8 +17,8 @@ matching file here in the same commit.
 
 Every doc is structured the same way:
 
-1. **Status** — READY / PARTIAL / PLACEHOLDER / HIDDEN (mirrors the audit
-   in `docs/SPRINT_2026-04-25.md`)
+1. **Status** — READY / PARTIAL / PLACEHOLDER / HIDDEN (mirrors registry
+   `visible` / `surface` plus `docs/audits/LATEST-tool-contracts.md`)
 2. **Route** — `/app/<id>` and the API route(s) under `/api/ai/<route>`
 3. **Inputs (read)** — which parts of `AnalystProfile` and `Situation` the
    tool reads, and from which Firestore paths or live feeds
@@ -45,28 +45,22 @@ Every doc is structured the same way:
 
 ## Coverage
 
-The full audit is in `docs/SPRINT_2026-04-25.md` §"What we know now".
-Headline counts as of 2026-04-25:
+Historical sprint-count tables were retired with `docs/SPRINT_2026-04-25.md`.
+Use the live registry and tool-contract audit instead of archived counts:
 
-| Status | Count |
-|---|---|
-| READY | 34 |
-| PARTIAL | 8 |
-| PLACEHOLDER | 6 |
-| **Total registered** | **47** |
+- Registry: `src/lib/constants/tool-registry.ts`
+- Operating contracts: `npm run audit:tool-contracts`
+- Latest report: `docs/audits/LATEST-tool-contracts.md`
 
-## Tools with deep docs in this folder
+## Tools with docs in this folder
 
-The full set of 47 tool docs is being written incrementally — priority is
-the high-traffic tools first, then PARTIAL → READY promotions, then the
-long tail. Tools that already have a doc in this folder:
+Only paths that exist in-tree are listed here. Other tools still use the
+registry + operating-contract pair as the interim spec.
 
-- `dashboard.md` — Situation overview hub
-- `briefing.md` — UN-DPPA-style intelligence briefing
-- `assistant.md` — Hidden legacy assistant chat alias
-- `early-warning` — Glasl-stage escalation monitor (contract audited; dedicated tool page not yet published — see `docs/audits/LATEST-tool-contracts.md`)
-- `argus.md` — Deep web research
-- `scenarios.md` — Monte Carlo scenario planner
+- [`dashboard.md`](./dashboard.md) — Situation overview hub
+- [`assistant.md`](./assistant.md) — Hidden legacy assistant chat alias
+- [`early-warning.md`](./early-warning.md) — Honest status stub for the
+  archived Glasl-stage escalation tool (route incomplete; not production-ready)
 
 If the tool you need isn't here yet, the registry definition in
 `src/lib/constants/tool-registry.ts` (one entry per tool, ~50 lines each) is
@@ -99,10 +93,12 @@ When adding a new tool's doc:
    later anyway, and the template enforces consistency across the
    catalogue.
 3. Cross-link liberally to other tool docs via relative paths (e.g.,
-   `Early Warning (see tool-contracts audit)`).
-4. Update the "Tools with deep docs in this folder" list above.
-5. If you change the tool's status (PARTIAL → READY), mirror the change
-   in `docs/SPRINT_2026-04-25.md` and `docs/CONTINUATION.md`.
+   [`Early Warning`](./early-warning.md)).
+4. Update the "Tools with docs in this folder" list above — only list files
+   that exist.
+5. If you change the tool's status (PARTIAL → READY), refresh
+   `npm run audit:tool-contracts` and note the change in `STATUS.md` /
+   `CHANGELOG.md`.
 
 ## Changes since 2026-04-25
 

@@ -17,8 +17,9 @@ evidence ledger is `docs/audits/2026-05-13-gcp-firebase-auth-cleanup.md`.
 
 ## 1. Activate paid / freemium data sources
 
-The order below is the same as `docs/SPRINT_2026-04-25.md` Stream C — fastest
-user value first.
+The order below follows the historical Stream C priority (fastest user value
+first). The dated sprint doc was retired; treat this section and
+`docs/audits/LATEST-tool-contracts.md` as the current operational notes.
 
 Current production note (2026-05-06): core Gemini/Vertex provider health and
 Vertex AI Agent Engine are active in production. Firecrawl and Parallel are
