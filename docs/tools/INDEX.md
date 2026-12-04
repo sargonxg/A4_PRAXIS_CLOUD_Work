@@ -64,7 +64,7 @@ long tail. Tools that already have a doc in this folder:
 - `dashboard.md` — Situation overview hub
 - `briefing.md` — UN-DPPA-style intelligence briefing
 - `assistant.md` — Hidden legacy assistant chat alias
-- `early-warning.md` — Glasl-stage escalation monitor
+- `early-warning` — Glasl-stage escalation monitor (contract audited; dedicated tool page not yet published — see `docs/audits/LATEST-tool-contracts.md`)
 - `argus.md` — Deep web research
 - `scenarios.md` — Monte Carlo scenario planner
 
@@ -99,7 +99,7 @@ When adding a new tool's doc:
    later anyway, and the template enforces consistency across the
    catalogue.
 3. Cross-link liberally to other tool docs via relative paths (e.g.,
-   `[Early Warning](./early-warning.md)`).
+   `Early Warning (see tool-contracts audit)`).
 4. Update the "Tools with deep docs in this folder" list above.
 5. If you change the tool's status (PARTIAL → READY), mirror the change
    in `docs/SPRINT_2026-04-25.md` and `docs/CONTINUATION.md`.
