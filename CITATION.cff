@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this project, please cite this repository."
+title: "PRAXIS Cloud Work"
+type: software
+authors:
+  - given-names: Giulio
+    family-names: Catanzariti
+    affiliation: TACITUS
+    email: giulio@tacitus.me
+repository-code: "https://github.com/sargonxg/A4_PRAXIS_CLOUD_Work"
+url: "https://github.com/sargonxg/A4_PRAXIS_CLOUD_Work"
+license: Apache-2.0
