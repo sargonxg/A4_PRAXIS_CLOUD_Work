@@ -11,7 +11,7 @@ humanitarian, and legal workflows where provenance matters.
 **Who it is for:** policy practitioners, research desks, mediation teams, and
 engineering auditors reviewing the TACITUS / PRAXIS codebase.
 
-**Start here for auditors:** [`docs/ADVANTAGE.md`](docs/ADVANTAGE.md) (invitation-only
+**Start here for auditors:** [`docs/ADVANTAGE.md`](docs/ADVANTAGE.md) · [`docs/GOLDEN_PATH.md`](docs/GOLDEN_PATH.md) (invitation-only
 / paused generation) · [`docs/TOUR.md`](docs/TOUR.md) (first local commands).
 
 ## Quickstart (local, no GCP required)
