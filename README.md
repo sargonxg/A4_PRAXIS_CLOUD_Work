@@ -11,6 +11,9 @@ humanitarian, and legal workflows where provenance matters.
 **Who it is for:** policy practitioners, research desks, mediation teams, and
 engineering auditors reviewing the TACITUS / PRAXIS codebase.
 
+**Start here for auditors:** [`docs/ADVANTAGE.md`](docs/ADVANTAGE.md) (invitation-only
+/ paused generation) · [`docs/TOUR.md`](docs/TOUR.md) (first local commands).
+
 ## Quickstart (local, no GCP required)
 
 ```bash
@@ -26,14 +29,14 @@ local gate see [`CONTRIBUTING.md`](CONTRIBUTING.md) and [`TESTING.md`](TESTING.m
 
 | Live today | Not claimed here |
 |---|---|
-| Public site + signed-in Home / Capsules cockpit | Paid checkout / Practitioner billing (configured, disabled) |
+| Public site + signed-in Home / Capsules cockpit | Open self-serve access (workspace is invitation-only) |
 | ContextCapsule model, tool registry, deploy pipeline | Full production readiness without human memo review |
 | Historical live receipts dated in `STATUS.md` | Hosted AI generation / paid upgrades as always-on services |
 
-Hosted AI generation and paid upgrades remain paused for portfolio / audit
-passes; this repo is the working source of truth, not a claim that every
-registered tool route is complete. Generated writing still requires human
-review.
+**Invitation-only workspace access.** Hosted AI generation and paid upgrades
+remain paused for portfolio / audit passes; this repo is the working source of
+truth, not a claim that every registered tool route is complete. Generated
+writing still requires human review.
 
 Live app (when deployed): `https://praxis.tacitus.me` · authenticated shell
 `/app/*` · Cloud Run service `praxis-frontend`.

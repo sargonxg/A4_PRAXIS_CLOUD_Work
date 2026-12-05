@@ -16,7 +16,8 @@ records content, design and browser evidence.
 ## Current Entrypoints
 
 1. [`../README.md`](../README.md) - repo overview, setup, validation, deploy.
-1a. [`TOUR.md`](./TOUR.md) - verified local quickstart command receipts.
+1a. [`TOUR.md`](./TOUR.md) - verified local quickstart command receipts (run first).
+1b. [`ADVANTAGE.md`](./ADVANTAGE.md) - invitation-only / paused generation; what local audits prove.
 2. [`../STATUS.md`](../STATUS.md) - newest implementation checkpoints.
 3. [`../TODO.md`](../TODO.md) - current build queue and next work.
 4. [`../CHANGELOG.md`](../CHANGELOG.md) - shipped changes by wave.

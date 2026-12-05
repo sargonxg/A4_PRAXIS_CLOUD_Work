@@ -4,20 +4,26 @@ Retain sources, review context capsules and inspect agent-produced policy drafts
 
 **Role:** Paused workspace / active source.
 
-**Current boundary:** Hosted AI generation and paid upgrades remain paused according to the current README. Historical live receipts retain their dates; this portfolio pass does not resume services.
+**Current boundary:** Workspace access is invitation-only. Hosted AI generation and paid upgrades remain paused according to the current README and [docs/ADVANTAGE.md](docs/ADVANTAGE.md). Historical live receipts retain their dates; this portfolio pass does not resume services.
 
 ## Start with one useful workflow
 
-Node 24 and npm were used for this pass. Application accounts, databases and model providers are optional or required as described by the existing project configuration.
+**Run [docs/TOUR.md](docs/TOUR.md) first** (verified `npm install` / typecheck / repo-shape receipts). Node 24 and npm were used for this pass. Application accounts, databases and model providers are optional or required as described by the existing project configuration.
 
 ```sh
-npm ci
+npm install
 npm run typecheck
+npm run audit:repo-shape
+```
+
+Optional follow-ons after the tour:
+
+```sh
 npm run build
 npm run dev
 ```
 
-These application commands are separate from the teaching demo below. Check the recorded results before treating a command as verified. A successful bundle build does not establish provider availability, authenticated ownership or a working hosted deployment.
+These application commands are separate from the teaching demo below. Check the recorded results before treating a command as verified. A successful bundle build does not establish provider availability, invitation grant, authenticated ownership or a working hosted deployment.
 
 ## How the code fits together
 

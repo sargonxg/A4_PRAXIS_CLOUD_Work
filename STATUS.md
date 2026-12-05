@@ -1,5 +1,14 @@
 # PRAXIS — STATUS
 
+## Current portfolio boundary (read first)
+
+- Workspace access remains **invitation-only**.
+- **Hosted AI generation and paid upgrades are paused** for this portfolio /
+  audit pass; do not treat the repo as a live always-on generation service.
+- Engineers should run [`docs/TOUR.md`](docs/TOUR.md) first; status and
+  non-claims are summarized in [`docs/ADVANTAGE.md`](docs/ADVANTAGE.md).
+- Entries below are historical checkpoints with their original dates.
+
 ## 2026-09-30 — Core capsule and writing journeys live
 
 - Final source `4480650999b5bd2808b55cba58f16e5a9a83d343` is served as `praxis-frontend-01082-nkw`. Cloud Build and both exact-source GitHub workflows succeeded. [Production acceptance](docs/reviews/2026-09-29-praxis-production-acceptance.md) records the evidence and its limits.

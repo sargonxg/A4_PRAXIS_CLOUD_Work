@@ -4,6 +4,9 @@ Date: 2026-12-04
 Scope: commands actually run in this working tree during the audit hygiene pass.
 Do not treat this as a production deployment receipt.
 
+**Engineer entry:** run this tour first. Status and non-claims:
+[ADVANTAGE.md](ADVANTAGE.md) (invitation-only access; hosted AI generation paused).
+
 ## Environment
 
 - Node packages installed with `npm install` (dependencies present under
@@ -37,3 +40,5 @@ Do not treat this as a production deployment receipt.
   (`docs/testing/AUTHENTICATED_RUNTIME_TEST_LANE.md`).
 - `docs/tools/early-warning.md` is an honest stub: the registry lists
   `/api/ai/escalation-scan`, but that route directory is not present in-tree.
+- Invitation-only workspace access and paused AI generation mean a green local
+  tour does not grant hosted Ask / memo generation.
