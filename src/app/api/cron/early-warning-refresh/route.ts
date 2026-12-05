@@ -1,46 +1,46 @@
 import { NextResponse } from 'next/server';
-import { adminDb } from '@/lib/firebase/admin';
 import { requireCronSecret } from '@/lib/api/cron-auth';
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
 
-export const maxDuration = 300;
+export const maxDuration = 60;
 
 /**
- * Cron job: refresh escalation-scan outputs for all active situations.
- * Invoked by Cloud Scheduler every 6 hours. Secured by CRON_SECRET header.
+ * Cron job placeholder for Early Warning refresh.
  *
- * Strategy: enumerate active situations, mark a `pendingEscalationRefresh`
- * flag on each. The tool page reads the flag on mount and re-fetches if set
- * (keeping the heavy AI call in the authenticated user's credit budget rather
- * than a single shared cron identity). A companion client hook honours the
- * flag and calls `POST /api/ai/escalation-scan` with the user's session.
+ * Fail-closed: `POST /api/ai/escalation-scan` is **not** implemented in this
+ * tree (`src/app/api/ai/escalation-scan` is missing). Queuing
+ * `pendingEscalationRefresh` would advertise a broken client path. Until the
+ * AI route exists, this endpoint authenticates and returns 501 without
+ * mutating situation documents.
+ *
+ * Historical intent (kept for provenance): mark active situations so a future
+ * authenticated tool page could re-fetch escalation scans under the user's
+ * credit budget — not a shared cron identity.
  */
 export async function GET(req: Request) {
   const forbidden = requireCronSecret(req, 403);
   if (forbidden) return forbidden;
 
-  try {
-    const snap = await adminDb
-      .collectionGroup('situations')
-      .where('status', 'in', ['active', 'monitoring'])
-      .limit(500)
-      .get();
-
-    let marked = 0;
-    const batches: Promise<unknown>[] = [];
-    for (const doc of snap.docs) {
-      batches.push(
-        doc.ref.update({
-          pendingEscalationRefresh: true,
-          lastEscalationRefreshQueuedAt: new Date().toISOString(),
-        }),
-      );
-      marked++;
-    }
-    await Promise.allSettled(batches);
-
-    return NextResponse.json({ ok: true, marked });
-  } catch (err) {
-    console.error('[cron/early-warning-refresh] failed:', err);
-    return NextResponse.json({ error: 'refresh failed' }, { status: 500 });
+  const routeDir = join(process.cwd(), 'src/app/api/ai/escalation-scan');
+  if (!existsSync(routeDir)) {
+    return NextResponse.json(
+      {
+        ok: false,
+        error: 'escalation-scan route missing',
+        detail:
+          'Early Warning AI route /api/ai/escalation-scan is not present. Cron refuses to queue refreshes (fail-closed). See docs/tools/early-warning.md.',
+      },
+      { status: 501 },
+    );
   }
+
+  return NextResponse.json(
+    {
+      ok: false,
+      error: 'not implemented',
+      detail: 'Route directory exists but refresh orchestration is not wired in this portfolio pass.',
+    },
+    { status: 501 },
+  );
 }

@@ -264,7 +264,7 @@ export const TOOL_REGISTRY: ToolDefinition[] = [
     visible: false,
     tier: 'calibrated-ai',
     description: 'Escalation early warning system using Glasl\'s 9-stage model computed from grounded search/source-linked event patterns, instability signals, and semantic analysis of recent reporting. Identifies escalation trajectories and de-escalation windows with confidence-weighted forecasts.',
-    shortDescription: 'Glasl-based escalation tracking and de-escalation windows',
+    shortDescription: 'ARCHIVE: Glasl escalation tracking — AI route /api/ai/escalation-scan missing; fail-closed',
     credits: 3,
     icon: 'Radar',
     aiRoute: '/api/ai/escalation-scan',

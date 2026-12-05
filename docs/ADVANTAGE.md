@@ -51,3 +51,7 @@ Open `http://127.0.0.1:8765/`.
   registered tool route
 - Historical production receipts retain their dates; this pass does not resume
   paused services
+
+## Dependabot posture
+
+See [SECURITY_ADVISORIES.md](SECURITY_ADVISORIES.md) for must-fix vs accept vs won’t-fix while AI remains paused.

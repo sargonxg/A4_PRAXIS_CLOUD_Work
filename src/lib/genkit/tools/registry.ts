@@ -45,8 +45,8 @@ const toolDefinitions: ToolDefinition[] = [
   {
     id: 'escalation_monitor',
     pathBundleId: 'escalation-monitor',
-    route: '/api/ai/escalation-scan',
-    description: 'Scans near-term escalation indicators, triggers, thresholds, and warning signs.',
+    route: '/api/ai/escalation-scan', // MISSING in-tree — fail-closed; see docs/tools/early-warning.md
+    description: 'ARCHIVE: would scan escalation indicators; /api/ai/escalation-scan is not implemented in this tree.',
   },
   {
     id: 'scenario_tree',
