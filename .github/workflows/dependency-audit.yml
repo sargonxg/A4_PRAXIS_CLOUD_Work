@@ -1,0 +1,77 @@
+name: Dependency security audit
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 8 * * 1'
+  pull_request:
+    paths:
+      - package.json
+      - package-lock.json
+      - .github/workflows/dependency-audit.yml
+  push:
+    branches: [main]
+    paths:
+      - package.json
+      - package-lock.json
+      - .github/workflows/dependency-audit.yml
+
+permissions:
+  contents: read
+
+jobs:
+  npm-audit:
+    name: npm audit (${{ matrix.scope }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        scope: [production, all]
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - name: Audit committed lockfile without executing package scripts
+        env:
+          SCOPE: ${{ matrix.scope }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          args=(--json --package-lock-only --ignore-scripts --audit-level=high)
+          if [[ "$SCOPE" == production ]]; then args+=(--omit=dev); fi
+          status=0
+          npm audit "${args[@]}" > "$RUNNER_TEMP/npm-audit.json" || status=$?
+          node --input-type=module <<'JS'
+          import {readFileSync,appendFileSync} from 'node:fs';
+          const data=JSON.parse(readFileSync(process.env.RUNNER_TEMP+'/npm-audit.json','utf8'));
+          if (data.error || !data.metadata?.vulnerabilities || !data.vulnerabilities) {
+            throw new Error('Audit did not produce a valid vulnerability report');
+          }
+          const counts=data.metadata.vulnerabilities;
+          const rows=Object.entries(data.vulnerabilities)
+            .filter(([,v])=>['high','critical'].includes(v.severity))
+            .map(([name,v])=>[name,v.severity,v.isDirect?'direct':'transitive',typeof v.fixAvailable==='object'?v.fixAvailable.name+'@'+v.fixAvailable.version:String(v.fixAvailable)]);
+          const safe=v=>String(v).replace(/[|\r\n]/g,' ');
+          const summary=['## npm dependency audit: '+process.env.SCOPE,
+            'Commit: '+process.env.GITHUB_SHA,
+            'Counts: '+JSON.stringify(counts),'',
+            '| Package | Severity | Dependency | Fix reported |','| --- | --- | --- | --- |',
+            ...rows.map(row=>'| '+row.map(safe).join(' | ')+' |'),
+            '', 'Registry advisory results are time-sensitive; this is not a reachability or hosted deployment assessment. Python services are outside this job.'].join('\n');
+          appendFileSync(process.env.GITHUB_STEP_SUMMARY,summary+'\n');
+          console.log(summary);
+          if ((counts.high??0)+(counts.critical??0)>0) process.exitCode=1;
+          JS
+          exit "$status"
+      - name: Preserve raw advisory report
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: npm-audit-${{ matrix.scope }}
+          path: ${{ runner.temp }}/npm-audit.json
+          if-no-files-found: error
+          retention-days: 14
