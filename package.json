@@ -190,7 +190,6 @@
     "firebase-admin": "^13.10.0",
     "framer-motion": "^12.34.4",
     "genkit": "^1.35.0",
-    "genkitx-neo4j": "^0.5.17",
     "google-auth-library": "^10.6.1",
     "jspdf": "^4.2.1",
     "jszip": "^3.10.1",
